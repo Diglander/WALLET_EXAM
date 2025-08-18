@@ -10,8 +10,6 @@ from uuid import UUID
 from .database import engine, get_db
 from .models import Base, Wallet
 
-# Создаём таблицы
-Base.metadata.create_all(bind=engine)
 
 # === СХЕМЫ ДАННЫХ (контракты) ===
 class OperationRequest(BaseModel):

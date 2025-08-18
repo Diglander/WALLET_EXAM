@@ -2,6 +2,13 @@
 
 Высокопроизводительный REST API для управления электронными кошельками с защитой от race conditions.
 
+❗❗❗
+
+Обратите внимание, что .env не находится в .gitignore для облегчения демонстрации работы сервиса.
+В любом другом случае пароли хранятся в защищенной среде .env.
+
+❗❗❗
+
 ## 🚀 Быстрый старт
 
 ```bash
@@ -12,6 +19,10 @@ git clone https://github.com/Diglander/WALLET_EXAM.git && cd WALLET_EXAM
 docker-compose up -d
 
 # Теперь API доступен на http://localhost:8000
+
+## 🛑 Остановка сервиса
+docker-compose down        # Остановить
+docker-compose down -v     # Остановить и удалить данные
 ```
 
 ## 🛠 Технологический стек

@@ -112,7 +112,7 @@ def test_withdraw(client):
     assert response.status_code == 200
     assert Decimal(response.json()["balance"]) == Decimal("70")
     
-    # Проверяем защиту от овердрафта
+    # Проверяем случай недостатка средств
     response = client.post(
         f"/api/v1/wallets/{wallet_id}/operation",
         json={"operation_type": "WITHDRAW", "amount": "100"}
@@ -186,4 +186,5 @@ def test_concurrent_withdrawals(client):
     # Проверяем остаток (100 - 90 = 10)
     final_response = client.get(f"/api/v1/wallets/{wallet_id}")
     assert Decimal(final_response.json()["balance"]) == Decimal("10")
+
     print(f"✅ Из 5 попыток снять по 30: 3 успешно, 2 отклонено, остаток 10")
